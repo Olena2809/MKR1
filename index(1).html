@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Модульна контрольна робота №1 — Суспільствознавство | ХМФК</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-light: #eff6ff;
+    --secondary: #475569;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --radius: 14px;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  /* Заборона виділення тексту під час тестування */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 840px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .college-title {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    opacity: 0.92;
+    margin-bottom: 4px;
+  }
+
+  .test-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .subject-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .card-body {
+    padding: 24px;
+    flex: 1;
+  }
+
+  /* Стартовий екран */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .card-body {
+      padding: 18px;
+    }
+    .test-title {
+      font-size: 1.25rem;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text);
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+  }
+
+  .stages-preview {
+    margin-bottom: 22px;
+  }
+
+  .stages-preview-label {
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .stage-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .stage-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stage-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    background: #f8fafc;
+    position: relative;
+  }
+
+  .stage-card-num {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .stage-card-title {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .stage-card-desc {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    line-height: 1.35;
+  }
+
+  .rules-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    font-size: 0.92rem;
+    color: var(--secondary);
+  }
+
+  .rules-box ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+
+  .rules-box li {
+    margin-bottom: 4px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    width: 100%;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+  }
+
+  .btn-outline:hover {
+    background: var(--primary-light);
+  }
+
+  /* Степер етапів у тесті */
+  .stage-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .step-item {
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-bottom: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .step-item.active {
+    background: #fff;
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .step-item.done {
+    color: var(--success);
+    background: #f0fdf4;
+    border-bottom-color: var(--success);
+  }
+
+  @media (max-width: 560px) {
+    .step-item {
+      font-size: 0.78rem;
+      padding: 8px 6px;
+    }
+  }
+
+  /* Панель проходження тесту */
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .progress-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .level-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 2px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .timer-badge.warning {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+
+  .question-type-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.45;
+  }
+
+  /* Варіанти відповідей (single / multiple) */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+    font-size: 1.04rem;
+  }
+
+  .option-item:hover {
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+
+  .option-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .option-marker {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .option-item.multiple .option-marker {
+    border-radius: 6px;
+  }
+
+  .option-item.selected .option-marker {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+
+  .option-item.selected .option-marker::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  .option-item.multiple.selected .option-marker::after {
+    width: 10px;
+    height: 6px;
+    background: transparent;
+    border-radius: 0;
+    border-left: 2.5px solid #fff;
+    border-bottom: 2.5px solid #fff;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  /* Встановлення відповідності */
+  .match-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+
+  @media (max-width: 640px) {
+    .match-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  .match-left {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .match-select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.98rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+  }
+
+  .match-select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Заповнення пропусків / Введення відповіді */
+  .cloze-box {
+    font-size: 1.12rem;
+    line-height: 1.8;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .cloze-select {
+    display: inline-block;
+    padding: 6px 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--primary);
+    margin: 2px 4px;
+    max-width: 100%;
+  }
+
+  .text-answer-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .text-answer-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .quiz-footer .btn {
+    width: auto;
+    min-width: 160px;
+  }
+
+  /* Проміжний екран переходу між рівнями */
+  .transition-box {
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  .transition-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--success-bg);
+    color: var(--success);
+    font-size: 2rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .transition-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .transition-subtitle {
+    font-size: 1rem;
+    color: var(--secondary);
+    max-width: 580px;
+    margin: 0 auto 20px auto;
+  }
+
+  .stage-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto 22px auto;
+  }
+
+  @media (max-width: 540px) {
+    .stage-mini-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .next-stage-card {
+    background: var(--primary-light);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto 22px auto;
+    text-align: left;
+  }
+
+  .next-stage-card h4 {
+    color: var(--primary);
+    font-size: 1.08rem;
+    margin-bottom: 4px;
+  }
+
+  .next-stage-card p {
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+
+  /* Фінальний екран та звіт */
+  .report-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+  }
+
+  .student-meta p {
+    margin-bottom: 4px;
+    font-size: 0.98rem;
+  }
+
+  .score-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 680px) {
+    .score-summary-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .stat-card {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-card.highlight {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+
+  .stat-card.warn .stat-value {
+    color: var(--danger);
+  }
+
+  .stat-label {
+    font-size: 0.84rem;
+    color: var(--secondary);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .levels-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  @media (max-width: 640px) {
+    .levels-breakdown {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lvl-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .lvl-box-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .lvl-box-score {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .lvl-box-sub {
+    font-size: 0.84rem;
+    color: var(--secondary);
+  }
+
+  .review-section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .review-stage-heading {
+    background: #e2e8f0;
+    color: var(--text);
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin: 14px 0 6px 0;
+    font-size: 0.98rem;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .review-item {
+    border: 1px solid #e2e8f0;
+    border-left-width: 5px;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+
+  .review-item.correct {
+    border-left-color: var(--success);
+  }
+
+  .review-item.partial {
+    border-left-color: var(--warning);
+  }
+
+  .review-item.incorrect {
+    border-left-color: var(--danger);
+  }
+
+  .review-q-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  .review-q-text {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.98rem;
+  }
+
+  .review-ans {
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+  }
+
+  .review-ans span.user-val {
+    font-weight: 700;
+  }
+
+  .review-ans span.right-val {
+    font-weight: 700;
+    color: var(--success);
+  }
+
+  .report-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .report-actions .btn {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .toast-alert {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  .toast-alert.show {
+    opacity: 1;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Стилі для друку / збереження у PDF */
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+      display: block;
+    }
+    .app-container {
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+    }
+    .header-banner {
+      background: #1e3a8a !important;
+      color: #fff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .report-actions, .toast-alert {
+      display: none !important;
+    }
+    .review-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+  <div class="header-banner">
+    <div class="college-title">Харківський машинобудівний фаховий коледж</div>
+    <div class="test-title">Модульна контрольна робота №1</div>
+    <div class="subject-badge">Предмет: «Суспільствознавство»</div>
+  </div>
+
+  <!-- ЕКРАН 1: СТАРТОВИЙ -->
+  <div id="start-screen" class="card-body">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="student-name">Прізвище та ім'я *</label>
+        <input type="text" id="student-name" class="input-field" placeholder="Наприклад: Коваленко Олександр" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="student-group">Навчальна група *</label>
+        <input type="text" id="student-group" class="input-field" placeholder="Наприклад: М-21" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="stages-preview">
+      <span class="stages-preview-label">Послідовна структура проходження тесту (3 обов'язкові етапи):</span>
+      <div class="stage-cards">
+        <div class="stage-card">
+          <span class="stage-card-num">Етап 1</span>
+          <div class="stage-card-title">Базовий рівень</div>
+          <div class="stage-card-desc">15 завдань на знання базових понять та визначень Модуля 1 (до 7 балів).</div>
+        </div>
+        <div class="stage-card">
+          <span class="stage-card-num">Етап 2</span>
+          <div class="stage-card-title">Середній рівень</div>
+          <div class="stage-card-desc">15 завдань на класифікації, зв'язки та історичні процеси (до 8 балів).</div>
+        </div>
+        <div class="stage-card">
+          <span class="stage-card-num">Етап 3</span>
+          <div class="stage-card-title">Поглиблений рівень</div>
+          <div class="stage-card-desc">15 завдань аналітичного та концептуального рівня (до 10 балів).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <strong>Правила та умови проходження тестування:</strong>
+      <ul>
+        <li>Тест проходить <strong>безперервно у три послідовні рівні без проміжних підсумків та закриття</strong>: Базовий (15 завдань) → одразу Середній (15 завдань) → одразу Поглиблений (15 завдань). Усього — <strong>45 завдань</strong>.</li>
+        <li>Загальний час на виконання всіх трьох етапів: <strong>60 хвилин</strong>. Запитання подаються по одному на екрані.</li>
+        <li>На кожному рівні представлено 5 типів завдань: вибір однієї відповіді (3), вибір кількох відповідей (3), встановлення відповідності (3), заповнення пропусків у тексті (3), введення короткої відповіді (3).</li>
+        <li>Досягнення, помилки та підсумковий бал за <strong>25-бальною шкалою</strong> (7 + 8 + 10 = 25 балів) відкриваються <strong>лише після завершення всіх трьох рівнів</strong>.</li>
+        <li>Увімкнено захист академічної доброчесності: фіксується кожен вихід за межі вкладки браузера, заблоковано копіювання тексту, прогрес автозберігається у браузері.</li>
+      </ul>
+    </div>
+
+    <button id="start-btn" class="btn btn-primary">Розпочати Етап 1 (Базовий рівень)</button>
+  </div>
+
+  <!-- ЕКРАН 2: ПРОХОДЖЕННЯ ТЕСТУ -->
+  <div id="quiz-screen" class="hidden no-select">
+    <div class="stage-stepper">
+      <div class="step-item" id="step-basic">1. Базовий рівень</div>
+      <div class="step-item" id="step-medium">2. Середній рівень</div>
+      <div class="step-item" id="step-advanced">3. Поглиблений рівень</div>
+    </div>
+
+    <div class="quiz-topbar">
+      <div class="progress-info">
+        <span id="progress-text">Етап 1 • Запитання 1 / 15</span>
+        <span id="overall-progress-badge" class="level-pill">Загалом: 1 / 45</span>
+      </div>
+      <div id="timer-display" class="timer-badge">⏱ 60:00</div>
+    </div>
+    <div class="progress-bar-track">
+      <div id="progress-bar-fill" class="progress-bar-fill" style="width: 2.22%;"></div>
+    </div>
+
+    <div class="card-body">
+      <div id="question-type-tag" class="question-type-tag">Тип завдання</div>
+      <div id="question-container"></div>
+
+      <div class="quiz-footer">
+        <button id="prev-btn" class="btn btn-secondary">← Назад</button>
+        <button id="next-btn" class="btn btn-primary">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЕКРАН 3: ФІНАЛЬНИЙ ЗВІТ -->
+  <div id="result-screen" class="card-body hidden">
+    <div class="report-header">
+      <div class="student-meta">
+        <p><strong>Студент(ка):</strong> <span id="res-name"></span></p>
+        <p><strong>Група:</strong> <span id="res-group"></span></p>
+        <p><strong>Формат проходження:</strong> Послідовний (Базовий → Середній → Поглиблений)</p>
+        <p><strong>Дата та час завершення:</strong> <span id="res-date"></span></p>
+      </div>
+      <div>
+        <span id="res-status-badge" class="level-pill" style="font-size: 0.95rem; padding: 6px 14px;">Тест пройдено повністю</span>
+      </div>
+    </div>
+
+    <div id="sheets-sync-box" style="margin-bottom: 18px; padding: 12px 16px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <div id="sheets-sync-status" style="font-size: 0.94rem; font-weight: 700; color: #334155;">⏳ Передача результатів у Google Таблицю...</div>
+      <button id="retry-sync-btn" type="button" class="btn btn-secondary hidden" style="padding: 8px 14px; font-size: 0.9rem;">Повторити відправку</button>
+    </div>
+
+    <div class="score-summary-grid">
+      <div class="stat-card highlight">
+        <div class="stat-value" id="res-score-25">0 / 25</div>
+        <div class="stat-label">Підсумковий бал (25-бальна шкала)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="res-percent">0%</div>
+        <div class="stat-label">Загальний відсоток виконання</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="res-raw">0 / 90</div>
+        <div class="stat-label">Набрано первинних балів</div>
+      </div>
+      <div class="stat-card" id="tab-switch-card">
+        <div class="stat-value" id="res-tab-switches">0</div>
+        <div class="stat-label">Виходів із вкладки браузера</div>
+      </div>
+    </div>
+
+    <div class="levels-breakdown">
+      <div class="lvl-box">
+        <div class="lvl-box-title">Етап 1: Базовий рівень</div>
+        <div class="lvl-box-score" id="res-lvl-basic">0 / 7 балів (0%)</div>
+        <div class="lvl-box-sub" id="res-lvl-basic-raw">Первинні: 0 / 30</div>
+      </div>
+      <div class="lvl-box">
+        <div class="lvl-box-title">Етап 2: Середній рівень</div>
+        <div class="lvl-box-score" id="res-lvl-medium">0 / 8 балів (0%)</div>
+        <div class="lvl-box-sub" id="res-lvl-medium-raw">Первинні: 0 / 30</div>
+      </div>
+      <div class="lvl-box">
+        <div class="lvl-box-title">Етап 3: Поглиблений рівень</div>
+        <div class="lvl-box-score" id="res-lvl-advanced">0 / 10 балів (0%)</div>
+        <div class="lvl-box-sub" id="res-lvl-advanced-raw">Первинні: 0 / 30</div>
+      </div>
+    </div>
+
+    <div class="review-section-title">Детальний розбір результатів за всіма трьома рівнями:</div>
+    <div id="review-list" class="review-list"></div>
+
+    <div class="report-actions">
+      <button id="print-btn" class="btn btn-primary">🖨 Зберегти звіт / Друк у PDF</button>
+      <button id="restart-btn" class="btn btn-outline">Пройти тест заново</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast-alert"></div>
+
+<script>
+// ==================== БАНК ЗАПИТАНЬ ЗА РІВНЯМИ СКЛАДНОСТІ ====================
+// Послідовність рівнів: basic (7 балів) -> medium (8 балів) -> advanced (10 балів). Разом = 25 балів.
+
+const STAGE_ORDER = ["basic", "medium", "advanced"];
+
+const STAGE_META = {
+  basic: {
+    index: 0,
+    num: 1,
+    name: "Базовий рівень",
+    max25: 7,
+    nextDesc: "15 завдань на знання основних понять, категорій та визначень Модуля 1 (вагомість етапу — до 7 балів із 25)."
+  },
+  medium: {
+    index: 1,
+    num: 2,
+    name: "Середній рівень",
+    max25: 8,
+    nextDesc: "15 завдань на класифікації, причинно-наслідкові зв'язки, теорії та історичні процеси (вагомість етапу — до 8 балів із 25)."
+  },
+  advanced: {
+    index: 2,
+    num: 3,
+    name: "Поглиблений рівень",
+    max25: 10,
+    nextDesc: "15 завдань філософсько-соціологічного аналізу, наукових концепцій та правових критеріїв (вагомість етапу — до 10 балів із 25)."
+  }
+};
+
+const QUESTION_BANK = {
+  basic: [
+    // 1-3: SINGLE CHOICE (1 бал)
+    {
+      id: "b_s1",
+      type: "single",
+      points: 1,
+      question: "Як у філософії та соціології називають людину виключно як окрему біологічну істоту, представника виду Homo sapiens?",
+      options: [
+        "Індивід",
+        "Особистість",
+        "Індивідуальність",
+        "Суб'єкт"
+      ],
+      correct: 0,
+      explanation: "Індивід позначає людину як окремий біологічний організм виду Homo sapiens, носія генотипу та анатомо-фізіологічних ознак."
+    },
+    {
+      id: "b_s2",
+      type: "single",
+      points: 1,
+      question: "Який процес забезпечує перетворення біологічного індивіда на дієздатного члена суспільства через засвоєння соціальних норм, цінностей та ролей?",
+      options: [
+        "Соціалізація",
+        "Екстерналізація",
+        "Стратифікація",
+        "Асиміляція"
+      ],
+      correct: 0,
+      explanation: "Соціалізація (інтерналізація) — це процес засвоєння індивідом соціальних норм, цінностей та зразків поведінки, завдяки чому формується особистість."
+    },
+    {
+      id: "b_s3",
+      type: "single",
+      points: 1,
+      question: "У якому році відбулося офіційне державне хрещення Київської Русі за правління князя Володимира Великого?",
+      options: [
+        "988 р.",
+        "860 р.",
+        "1054 р.",
+        "1596 р."
+      ],
+      correct: 0,
+      explanation: "Державний акт Хрещення Русі князем Володимиром Великим відбувся у 988 році."
+    },
+
+    // 4-6: MULTIPLE CHOICE (2 бали)
+    {
+      id: "b_m1",
+      type: "multiple",
+      points: 2,
+      question: "Оберіть ТРИ релігії, які в релігієзнавстві належать до світових релігій:",
+      options: [
+        "Буддизм",
+        "Християнство",
+        "Іслам",
+        "Юдаїзм",
+        "Індуїзм",
+        "Синтоїзм"
+      ],
+      correct: [0, 1, 2],
+      explanation: "До світових релігій належать Буддизм, Християнство та Іслам. Юдаїзм, індуїзм і синтоїзм є національно-державними релігіями."
+    },
+    {
+      id: "b_m2",
+      type: "multiple",
+      points: 2,
+      question: "Які ТРИ елементи входять до класичної психоаналітичної структури психіки людини (топографії психіки)?",
+      options: [
+        "Свідоме",
+        "Підсвідоме",
+        "Несвідоме",
+        "Надбіологічне",
+        "Екзистенційне"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Психіка людини розглядається як трирівнева динамічна система, що охоплює свідоме, підсвідоме (передсвідоме) та несвідоме."
+    },
+    {
+      id: "b_m3",
+      type: "multiple",
+      points: 2,
+      question: "Оберіть ТРИ історичні типи соціальної стратифікації, що існували до становлення сучасного класового суспільства:",
+      options: [
+        "Рабство",
+        "Кастова система",
+        "Станова система",
+        "Партнерська система",
+        "Егалітарна система"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Чотири основні історичні типи соціальної стратифікації: рабство, кастова система, станова система та класова система."
+    },
+
+    // 7-9: MATCHING (3 бали)
+    {
+      id: "b_match1",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між формами первісних вірувань та їхньою сутністю:",
+      pairs: [
+        { left: "Тотемізм", right: "Віра у кровноспоріднений зв'язок роду з твариною або рослиною" },
+        { left: "Фетишизм", right: "Наділення неживих предметів надприродними властивостями" },
+        { left: "Анімізм", right: "Віра в одухотвореність усієї природи, існування душ і духів" }
+      ],
+      explanation: "Тотемізм — культ тварини-предка роду; фетишизм — поклоніння магічним предметам; анімізм — віра в духів природи."
+    },
+    {
+      id: "b_match2",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між типами сім'ї та їхніми ознаками:",
+      pairs: [
+        { left: "Нуклеарна сім'я", right: "Складається лише з подружньої пари та їхніх неодружених дітей" },
+        { left: "Розширена сім'я", right: "Об'єднує під одним дахом три і більше поколінь родичів" },
+        { left: "Егалітарна сім'я", right: "Влада та обов'язки розподіляються порівну між чоловіком і дружиною" }
+      ],
+      explanation: "Нуклеарна — ядро з батьків і дітей; розширена — багатопоколінна родина; егалітарна — партнерська сім'я з рівними правами."
+    },
+    {
+      id: "b_match3",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між філософськими поняттями та їхніми визначеннями:",
+      pairs: [
+        { left: "Онтологія", right: "Розділ філософії, що вивчає буття та структуру реальності" },
+        { left: "Гносеологія", right: "Теорія пізнання, що визначає джерела, методи та межі знання" },
+        { left: "Аксіологія", right: "Філософське вчення про цінності, моральні та етичні орієнтири" }
+      ],
+      explanation: "Онтологія вивчає буття, гносеологія — пізнання, аксіологія — цінності."
+    },
+
+    // 10-12: CLOZE / ЗАПОВНЕННЯ ПРОПУСКІВ (2 бали)
+    {
+      id: "b_c1",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски у відомій науковій формулі становлення людини:",
+      template: "«{0} народжуються (це дає природа), {1} стають (це дає суспільство), а {2} — відстоюють».",
+      blanks: [
+        { options: ["Індивідом", "Особистістю", "Громадянином"], correct: "Індивідом" },
+        { options: ["особистістю", "індивідом", "організмом"], correct: "особистістю" },
+        { options: ["індивідуальність", "спадковість", "аномію"], correct: "індивідуальність" }
+      ],
+      explanation: "Класична формула: «Індивідом народжуються, особистістю стають, а індивідуальність — відстоюють»."
+    },
+    {
+      id: "b_c2",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски в конституційній нормі України щодо свободи совісті (Стаття 35):",
+      template: "«Церква і релігійні організації в Україні відокремлені від {0}, а {1} — від церкви. Жодна релігія не може бути визнана державою як {2}».",
+      blanks: [
+        { options: ["держави", "громади", "культури"], correct: "держави" },
+        { options: ["школа", "сім'я", "наука"], correct: "школа" },
+        { options: ["обов'язкова", "історична", "традиційна"], correct: "обов'язкова" }
+      ],
+      explanation: "Згідно зі ст. 35 Конституції України, церква відокремлена від держави, школа — від церкви, а жодна релігія не може бути визнана обов'язковою."
+    },
+    {
+      id: "b_c3",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски у визначенні способів завершення конфлікту:",
+      template: "Угода, досягнута шляхом взаємних поступок сторін, називається {0}, а метод вироблення рішення за відсутності принципових заперечень усіх учасників — це {1}.",
+      blanks: [
+        { options: ["компромісом", "консенсусом", "інцидентом"], correct: "компромісом" },
+        { options: ["консенсус", "суперництво", "уникнення"], correct: "консенсус" }
+      ],
+      explanation: "Компроміс будується на взаємних поступках, тоді як консенсус означає згоду без принципових заперечень і задоволення корінних інтересів."
+    },
+
+    // 13-15: TEXT INPUT (2 бали)
+    {
+      id: "b_t1",
+      type: "text",
+      points: 2,
+      question: "Впишіть одним словом назву східної гілки християнства, яка є домінуючою конфесією в Україні та остаточно оформилася після розколу 1054 року:",
+      hint: "Називний відмінок, однина (наприклад: протестантизм)",
+      acceptable: ["православ'я", "православя", "православіє"],
+      displayCorrect: "Православ'я",
+      explanation: "Православ'я — східна гілка християнства, що оформилася після Великого розколу 1054 року."
+    },
+    {
+      id: "b_t2",
+      type: "text",
+      points: 2,
+      question: "Впишіть одним словом назву найжорсткішої форми збройного конфлікту, яку Карл фон Клаузевіц визначив як «продовження державної політики іншими, насильницькими засобами»:",
+      hint: "Називний відмінок, однина",
+      acceptable: ["війна"],
+      displayCorrect: "Війна",
+      explanation: "Війна є найвищою, найжорсткішою та всеосяжною формою збройного конфлікту."
+    },
+    {
+      id: "b_t3",
+      type: "text",
+      points: 2,
+      question: "Впишіть одним словом назву суспільного інституту та малої соціальної групи, заснованої на шлюбі, кровній спорідненості або усиновленні, що є головним агентом первинної соціалізації:",
+      hint: "Називний відмінок, однина",
+      acceptable: ["сім'я", "сімя", "родина"],
+      displayCorrect: "Сім'я (родина)",
+      explanation: "Сім'я виступає базовим соціальним інститутом і головним середовищем первинної соціалізації дитини."
+    }
+  ],
+
+  medium: [
+    // 1-3: SINGLE CHOICE (1 бал)
+    {
+      id: "m_s1",
+      type: "single",
+      points: 1,
+      question: "Як називається філософський підхід до сенсу життя (засновник — Арістіпп), який зводить вище благо до максимізації задоволення та уникнення страждань?",
+      options: [
+        "Гедоністичний підхід",
+        "Евдемоністичний підхід",
+        "Альтруїстичний підхід",
+        "Прагматико-утилітарний підхід"
+      ],
+      correct: 0,
+      explanation: "Гедонізм (від грец. hedone — насолода) виводить сенс життя з прагнення до задоволення та мінімізації страждань."
+    },
+    {
+      id: "m_s2",
+      type: "single",
+      points: 1,
+      question: "Який тип соціальної солідарності, за Емілем Дюркгеймом, виникає в сучасному індустріальному суспільстві на основі суспільного поділу праці та взаємозалежності людей?",
+      options: [
+        "Органічна солідарність",
+        "Механічна солідарність",
+        "Традиційна солідарність",
+        "Станова солідарність"
+      ],
+      correct: 0,
+      explanation: "Дюркгейм протиставляв механічну солідарність (схожість у традиційному суспільстві) органічній солідарності, що ґрунтується на поділі праці та взаємодоповнюваності."
+    },
+    {
+      id: "m_s3",
+      type: "single",
+      points: 1,
+      question: "Хто із зазначених мислителів розробив тривимірну теорію соціальної стратифікації, виділивши економічний (багатство), статусний (престиж) та політичний (влада) виміри?",
+      options: [
+        "Макс Вебер",
+        "Карл Маркс",
+        "Пітирим Сорокін",
+        "Толкотт Парсонс"
+      ],
+      correct: 0,
+      explanation: "Макс Вебер запропонував багатовимірну модель стратифікації за трьома незалежними критеріями: багатством, престижем і владою."
+    },
+
+    // 4-6: MULTIPLE CHOICE (2 бали)
+    {
+      id: "m_m1",
+      type: "multiple",
+      points: 2,
+      question: "Оберіть ТРИ фундаментальні фактори антропосоціогенезу, які зумовили перехід від біологічної тваринної психіки до людської свідомості:",
+      options: [
+        "Колективна праця з виготовленням штучних знарядь",
+        "Членороздільна мова",
+        "Суспільні відносини та соціальні норми",
+        "Генетична мутація інстинктів",
+        "Повна ізоляція індивіда від групи"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Поява людської свідомості зумовлена колективною знаряддєвою працею, членороздільною мовою та системою суспільних відносин."
+    },
+    {
+      id: "m_m2",
+      type: "multiple",
+      points: 2,
+      question: "Які ТРИ шляхи актуалізації сенсу життя виокремив австрійський психіатр і філософ Віктор Франкл у своїй матриці джерел сенсу?",
+      options: [
+        "Цінності творчості («Що я даю світу»)",
+        "Цінності переживання («Що я беру від світу»)",
+        "Цінності ставлення («Як я приймаю неминучу долю»)",
+        "Цінності матеріального накопичення",
+        "Цінності конформізму та підкорення"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Матриця Віктора Франкла включає цінності творчості, цінності переживання (мистецтво, природа, любов) та цінності ставлення."
+    },
+    {
+      id: "m_m3",
+      type: "multiple",
+      points: 2,
+      question: "Оберіть ТРИ обов'язкові принципи медіації як способу позасудового врегулювання конфліктів:",
+      options: [
+        "Добровільність участі сторін",
+        "Нейтральність та неупередженість медіатора",
+        "Конфіденційність процесу",
+        "Примусове виконання рішення медіатора державою",
+        "Визначення медіатором винного у суперечці"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Медіація ґрунтується на добровільності, нейтральності медіатора, конфіденційності та рівноправності сторін. Медіатор не виносить рішень і не шукає винних."
+    },
+
+    // 7-9: MATCHING (3 бали)
+    {
+      id: "m_match1",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між стилями сімейного виховання (за Діаною Баумрінд) та їхніми характеристиками:",
+      pairs: [
+        { left: "Авторитарний стиль", right: "Високий рівень контролю та жорстких вимог при низькій емоційній теплоті" },
+        { left: "Ліберальний (потуральний) стиль", right: "Висока емоційна підтримка при майже повній відсутності обмежень і контролю" },
+        { left: "Авторитетний (демократичний) стиль", right: "Поєднання обґрунтованих вимог із повагою до гідності та автономії дитини" }
+      ],
+      explanation: "Авторитарний — диктат без тепла; ліберальний — вседозволеність; авторитетний — баланс вимогливості й підтримки."
+    },
+    {
+      id: "m_match2",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між релігіями стародавніх цивілізацій та їхніми ключовими поняттями:",
+      pairs: [
+        { left: "Стародавній Єгипет", right: "Маат (космічний порядок), суд Осіріса, культ Ка і Ба" },
+        { left: "Стародавня Індія", right: "Веди, варни (брагмани, кшатрії, вайшьї, шудри), сансара і карма" },
+        { left: "Стародавній Китай", right: "Конфуціанські категорії Жень, Лі, Сяо та даоський принцип У-вей" }
+      ],
+      explanation: "Єгипет — Маат і культ загробного суду; Індія — Веди та варни; Китай — конфуціанство та даосизм."
+    },
+    {
+      id: "m_match3",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між стратегіями поведінки в конфлікті (сітка Томаса — Кілменна) та їхніми моделями:",
+      pairs: [
+        { left: "Суперництво (конкуренція)", right: "Модель «Виграш — програш»: тиск для задоволення лише власних інтересів" },
+        { left: "Пристосування (поступка)", right: "Модель «Програш — виграш»: жертвування власними інтересами заради миру" },
+        { left: "Співробітництво (кооперація)", right: "Модель «Виграш — виграш»: спільний пошук рішення для всіх учасників" }
+      ],
+      explanation: "Суперництво — Win-Lose; пристосування — Lose-Win; співробітництво — Win-Win."
+    },
+
+    // 10-12: CLOZE / ЗАПОВНЕННЯ ПРОПУСКІВ (2 бали)
+    {
+      id: "m_c1",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски в характеристиці історичних типів етнічних спільнот:",
+      template: "На зміну кровноспорідненому племені в аграрну епоху приходить {0}, що ґрунтується на територіально-сусідських зв'язках, а в індустріальну епоху формується модерна {1}.",
+      blanks: [
+        { options: ["народність", "діаспора", "каста"], correct: "народність" },
+        { options: ["нація", "орда", "община"], correct: "нація" }
+      ],
+      explanation: "Історична послідовність розвитку етнічних спільнот: плем'я → народність → нація."
+    },
+    {
+      id: "m_c2",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски щодо структурних елементів соціального конфлікту:",
+      template: "Скупчення об'єктивних обставин, що створюють ґрунт для зіткнення, називається {0}, а конкретна подія чи дія, що виступає «спусковим гачком» відкритого протиборства, — це {1}.",
+      blanks: [
+        { options: ["конфліктною ситуацією", "інцидентом", "медіацією"], correct: "конфліктною ситуацією" },
+        { options: ["інцидент", "консенсус", "об'єкт"], correct: "інцидент" }
+      ],
+      explanation: "Конффліктна ситуація — це прихований ґрунт суперечності, а інцидент — конкретний привід (детонатор), який переводить конфлікт у відкриту фазу."
+    },
+    {
+      id: "m_c3",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски щодо поділу сучасної сім'ї за розподілом ролей (за Толкоттом Парсонсом):",
+      template: "У класичній моделі Парсонса чоловік виконує {0} роль (матеріальне забезпечення та зв'язок із зовнішнім світом), а дружина — {1} роль (емоційний клімат і турбота).",
+      blanks: [
+        { options: ["інструментальну", "експресивну", "авторитарну"], correct: "інструментальну" },
+        { options: ["експресивну", "інструментальну", "деструктивну"], correct: "експресивну" }
+      ],
+      explanation: "За Т. Парсонсом, інструментальна роль спрямована на зовнішнє забезпечення сім'ї, а експресивна — на внутрішню емоційну рівновагу."
+    },
+
+    // 13-15: TEXT INPUT (2 бали)
+    {
+      id: "m_t1",
+      type: "text",
+      points: 2,
+      question: "Впишіть термін, яким у філософії та психоаналізі Карл Густав Юнг назвав загальнолюдські, вроджені першообрази та матриці колективного несвідомого (наприклад, Тінь, Персона, Самість):",
+      hint: "Називний відмінок, множина (одне слово)",
+      acceptable: ["архетипи"],
+      displayCorrect: "Архетипи",
+      explanation: "Архетипи — вроджені загальнолюдські психічні структури колективного несвідомого за К. Г. Юнгом."
+    },
+    {
+      id: "m_t2",
+      type: "text",
+      points: 2,
+      question: "Впишіть термін, що позначає стан суспільства (введений Е. Дюркгеймом), який виникає при руйнуванні усталеної системи цінностей і характеризується нормативною невизначеністю та дезорієнтацією:",
+      hint: "Називний відмінок, однина (одне слово)",
+      acceptable: ["аномія"],
+      displayCorrect: "Аномія",
+      explanation: "Аномія — стан безнормності, ціннісного вакууму та послаблення соціального контролю в суспільстві."
+    },
+    {
+      id: "m_t3",
+      type: "text",
+      points: 2,
+      question: "Впишіть назву документа про повну духовну незалежність (автокефалію), який Вселенський Патріарх Варфоломій вручив Православній Церкві України 6 січня 2019 року:",
+      hint: "Називний відмінок, однина (одне слово)",
+      acceptable: ["томос"],
+      displayCorrect: "Томос",
+      explanation: "6 січня 2019 року Вселенський Патріарх Варфоломій вручив митрополиту Епіфанію Томос про автокефалію ПЦУ."
+    }
+  ],
+
+  advanced: [
+    // 1-3: SINGLE CHOICE (1 бал)
+    {
+      id: "a_s1",
+      type: "single",
+      points: 1,
+      question: "Який філософ у своїй теорії діалектики людини і суспільства виділив три взаємопов'язані фази конструювання соціальної реальності: екстерналізацію, об'єктивацію та інтерналізацію?",
+      options: [
+        "Пітер Бергер",
+        "Жан-Поль Сартр",
+        "Карл фон Клаузевіц",
+        "Едуард Шпрангер"
+      ],
+      correct: 0,
+      explanation: "Пітер Бергер описав діалектичний цикл взаємодії людини і суспільства через три етапи: екстерналізацію, об'єктивацію та інтерналізацію."
+    },
+    {
+      id: "a_s2",
+      type: "single",
+      points: 1,
+      question: "Як у сучасній аналітичній філософії свідомості називається суто суб'єктивна якість ментального досвіду («як саме» людина переживає біль, смак кави чи червоний колір)?",
+      options: [
+        "Кваліа (qualia)",
+        "Нумінозне",
+        "Абсурд",
+        "Енграма"
+      ],
+      correct: 0,
+      explanation: "Кваліа (qualia) — термін аналітичної філософії для позначення інтимної, незвідної до фізики суб'єктивної якості чуттєвого досвіду."
+    },
+    {
+      id: "a_s3",
+      type: "single",
+      points: 1,
+      question: "Який принцип римської релігії відображав її ритуальний юридизм та контрактний характер відносин із богами?",
+      options: [
+        "Do ut des («Даю тобі, щоб ти дав мені»)",
+        "Sola Scriptura («Тільки Писання»)",
+        "Cuius regio, eius religio («Чия влада, того й релігія»)",
+        "Mysterium tremendum («Таємниця, що викликає трепет»)"
+      ],
+      correct: 0,
+      explanation: "Римська релігія будувалася за юридичним принципом Do ut des — точного обміну правильного ритуалу на прихильність богів."
+    },
+
+    // 4-6: MULTIPLE CHOICE (2 бали)
+    {
+      id: "a_m1",
+      type: "multiple",
+      points: 2,
+      question: "Оберіть ТРИ методологічні парадигми інтерпретації етнічності в сучасній етносоціології:",
+      options: [
+        "Примордіалізм (етнос як об'єктивна, споконвічна даність)",
+        "Інструменталізм (етнічність як засіб політичної мобілізації еліт)",
+        "Конструктивізм (етнос як «уявлена спільнота» та соціальний конструкт)",
+        "Вульгарний матеріалізм",
+        "Соціальний атомізм"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Три провідні парадигми розуміння етносу в етносоціології — примордіалізм, інструменталізм та конструктивізм (Ф. Барт, Б. Андерсон)."
+    },
+    {
+      id: "a_m2",
+      type: "multiple",
+      points: 2,
+      question: "Які ТРИ фундаментальні характеристики притаманні поглядам класиків екзистенціалізму (Ж.-П. Сартр, А. Камю, В. Франкл) на сенс буття?",
+      options: [
+        "«Існування людини передує її сутності» — людина сама творить себе вибором",
+        "«Абсурд» виникає із зіткнення прагнення людини до сенсу з байдужістю Всесвіту",
+        "«Екзистенційний вакуум» спричинений втратою сенсу навіть при задоволенні біологічних потреб",
+        "Генетичний код повністю детермінує моральний вибір і характер людини",
+        "Існує єдиний, готовий та об'єктивний сенс життя, однаковий для всіх людей"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Екзистенціалізм наголошує на первинності існування над сутністю (Сартр), подоланні Абсурду через власне конструювання сенсу (Камю) та небезпеці екзистенційного вакууму (Франкл)."
+    },
+    {
+      id: "a_m3",
+      type: "multiple",
+      points: 2,
+      question: "Оберіть ТРИ критерії, за якими сучасне міжнародне гуманітарне право відрізняє збройний конфлікт неміжнародного характеру (ЗКНХ) від звичайних внутрішніх заворушень:",
+      options: [
+        "Високий поріг інтенсивності насильства, що потребує залучення регулярної армії",
+        "Наявність у недержавних формувань чіткої організаційної структури та відповідального командування",
+        "Контроль збройних груп над певною територією для ведення узгоджених операцій",
+        "Обов'язкове формальне оголошення війни парламентом",
+        "Наявність дипломатичного визнання повстанців Радою Безпеки ООН"
+      ],
+      correct: [0, 1, 2],
+      explanation: "Для кваліфікації ЗКНХ необхідні: висока інтенсивність бойових дій (залучення армії), організована структура командування та контроль над територією."
+    },
+
+    // 7-9: MATCHING (3 бали)
+    {
+      id: "a_match1",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між соціально-характерологічними типами особистості за Еріхом Фроммом та їхніми стратегіями адаптації:",
+      pairs: [
+        { left: "Рецептивний тип", right: "Переконаний, що джерело всіх благ ззовні; пасивно очікує підтримки від соціуму" },
+        { left: "Ринковий тип", right: "Розглядає власну особистість як товар, змінюючи переконання під попит" },
+        { left: "Продуктивний тип", right: "Здатний до самоактуалізації, незалежної творчої праці та критичного мислення" }
+      ],
+      explanation: "За Е. Фроммом: рецептивний тип чекає благ ззовні; ринковий продає себе як товар; продуктивний здатний до творчої самореалізації."
+    },
+    {
+      id: "a_match2",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між концепціями нації та їхніми ключовими формулами:",
+      pairs: [
+        { left: "Етнокультурна нація (Kulturnation)", right: "«Нація створює державу» — спільнота походження, мови та історичної пам'яті" },
+        { left: "Політична нація (Staatsnation)", right: "«Держава створює націю» — правова спільнота всіх громадян незалежно від етносу" },
+        { left: "Концепція Ернеста Ренана", right: "Нація як «щоденний плебісцит» — добровільна згода громадян жити за єдиними законами" }
+      ],
+      explanation: "Kulturnation базується на етнокультурній єдності; Staatsnation — на громадянстві; Е. Ренан визначив націю як «щоденний плебісцит»."
+    },
+    {
+      id: "a_match3",
+      type: "match",
+      points: 3,
+      question: "Установіть відповідність між мислителями та їхніми науковими концепціями:",
+      pairs: [
+        { left: "Ентоні Гідденс", right: "Концепція «чистих стосунків» у сучасній партнерській сім'ї" },
+        { left: "Крістофер Мур", right: "Типологія конфліктів на ціннісні, структурні, інформаційні та конфлікти інтересів" },
+        { left: "Бенедикт Андерсон", right: "Визначення модерних націй як «уявлених спільнот»" }
+      ],
+      explanation: "Е. Гідденс — «чисті стосунки»; К. Мур — чотири типи причин конфліктів; Б. Андерсон — «уявлені спільноти»."
+    },
+
+    // 10-12: CLOZE / ЗАПОВНЕННЯ ПРОПУСКІВ (2 бали)
+    {
+      id: "a_c1",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски в характеристиці механізму інтуїтивного осяяння (інсайту):",
+      template: "Після етапу свідомого тупика (інкубації) задача делегується у {0}, яке працює в режимі паралельних обчислень, здійснює евристичний синтез і проривається у свідомість у формі {1}.",
+      blanks: [
+        { options: ["підсвідоме", "вегетативну систему", "колективне табу"], correct: "підсвідоме" },
+        { options: ["інсайту", "аномії", "дегуманізації"], correct: "інсайту" }
+      ],
+      explanation: "Інтуїція виникає через делегування задачі з лінійної свідомості у паралельно працююче підсвідоме, результат чого проривається як інсайт."
+    },
+    {
+      id: "a_c2",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски у визначенні сутності Берестейської церковної унії 1596 року:",
+      template: "Берестейська унія передбачала прийняття православною ієрархією {0} догматики та юрисдикції Папи Римського при повному збереженні {1} обряду та права на шлюб для парафіяльного духовенства.",
+      blanks: [
+        { options: ["католицької", "протестантської", "монофізитської"], correct: "католицької" },
+        { options: ["візантійського (східного)", "латинського", "англосаксонського"], correct: "візантійського (східного)" }
+      ],
+      explanation: "У результаті Берестейської унії 1596 року утворилася УГКЦ, що поєднала католицьку догматику зі східним (візантійським) обрядом."
+    },
+    {
+      id: "a_c3",
+      type: "cloze",
+      points: 2,
+      question: "Заповніть пропуски у правилах Гарвардського методу принципових переговорів (Р. Фішер, В. Юрі):",
+      template: "Принципові переговори вимагають відокремлювати людей від проблеми, зосереджуватися на {0}, а не на жорстких {1}, та використовувати об'єктивні критерії.",
+      blanks: [
+        { options: ["інтересах", "позиціях", "санкціях"], correct: "інтересах" },
+        { options: ["позиціях", "інтересах", "цінностях"], correct: "позиціях" }
+      ],
+      explanation: "Гарвардський метод вимагає виявляти справжні інтереси сторін, що ховаються за формальними переговорними позиціями."
+    },
+
+    // 13-15: TEXT INPUT (2 бали)
+    {
+      id: "a_t1",
+      type: "text",
+      points: 2,
+      question: "Впишіть термін, яким у соціології сім'ї позначають звичку членів родини постійно відволікатися на смартфон під час живого спілкування (феномен «присутньої відсутності»):",
+      hint: "Називний відмінок, однина (одне слово)",
+      acceptable: ["фабінг", "фаббінг"],
+      displayCorrect: "Фабінг",
+      explanation: "Фабінг (від англ. phone + snubbing) — звичка відволікатися на гаджети під час живого спілкування."
+    },
+    {
+      id: "a_t2",
+      type: "text",
+      points: 2,
+      question: "Впишіть термін, яким у православному містичному богослов'ї позначають практику «розумного діяння» та безперервної внутрішньої Ісусової молитви для споглядання нествореного Фаворського світла:",
+      hint: "Називний відмінок, однина (одне слово)",
+      acceptable: ["ісихазм"],
+      displayCorrect: "Ісихазм",
+      explanation: "Ісихазм — східнохристиянська містично-аскетична традиція внутрішньої молитви та споглядання."
+    },
+    {
+      id: "a_t3",
+      type: "text",
+      points: 2,
+      question: "Впишіть термін, яким у редукціонізмі позначають методологічну помилку зведення складної системи (наприклад, свідомості або сутності людини) виключно до одного нижчого рівня (біологічного чи соціального):",
+      hint: "Називний відмінок, однина (одне слово)",
+      acceptable: ["редукціонізм"],
+      displayCorrect: "Редукціонізм",
+      explanation: "Редукціонізм — методологічна помилка спрощення та зведення складного цілого до одного з його елементів."
+    }
+  ]
+};
+
+// ==================== СТАН ПРОГРАМИ ТА LOCALSTORAGE ====================
+const STORAGE_KEY = "khmk_suspilstvoznavstvo_mkr1_seq_v3";
+
+let state = {
+  screen: "start", // start | quiz | transition | result
+  studentName: "",
+  studentGroup: "",
+  currentStageIdx: 0, // 0 = basic, 1 = medium, 2 = advanced
+  stageQuestions: {
+    basic: [],
+    medium: [],
+    advanced: []
+  },
+  currentIndex: 0, // індекс усередині поточного етапу (0..14)
+  answers: {}, // { questionId: userAnswer }
+  remainingSeconds: 60 * 60, // 60 хвилин на весь тест
+  tabSwitches: 0,
+  finishedAt: null,
+  finishReason: "completed"
+};
+
+let timerInterval = null;
+let lastVisibilityTrigger = 0;
+
+// Утиліта перемішування (Fisher-Yates)
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Підготовка запитань з перемішуванням порядку запитань та варіантів відповідей
+function prepareQuestionsForLevel(levelKey) {
+  const rawList = JSON.parse(JSON.stringify(QUESTION_BANK[levelKey]));
+  const shuffledQuestions = shuffleArray(rawList);
+
+  return shuffledQuestions.map(q => {
+    if (q.type === "single") {
+      const indexed = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.correct }));
+      const shuffledOpts = shuffleArray(indexed);
+      return {
+        ...q,
+        options: shuffledOpts.map(o => o.text),
+        correct: shuffledOpts.findIndex(o => o.isCorrect)
+      };
+    }
+    if (q.type === "multiple") {
+      const indexed = q.options.map((opt, idx) => ({ text: opt, isCorrect: q.correct.includes(idx) }));
+      const shuffledOpts = shuffleArray(indexed);
+      const newCorrect = [];
+      shuffledOpts.forEach((o, i) => {
+        if (o.isCorrect) newCorrect.push(i);
+      });
+      return {
+        ...q,
+        options: shuffledOpts.map(o => o.text),
+        correct: newCorrect
+      };
+    }
+    if (q.type === "match") {
+      const leftItems = shuffleArray(q.pairs.map(p => p.left));
+      const rightItems = shuffleArray(q.pairs.map(p => p.right));
+      const mapCorrect = {};
+      q.pairs.forEach(p => {
+        mapCorrect[p.left] = p.right;
+      });
+      return {
+        ...q,
+        leftItems,
+        rightItems,
+        correctMap: mapCorrect
+      };
+    }
+    if (q.type === "cloze") {
+      const shuffledBlanks = q.blanks.map(b => ({
+        options: shuffleArray(b.options),
+        correct: b.correct
+      }));
+      return {
+        ...q,
+        blanks: shuffledBlanks
+      };
+    }
+    return q;
+  });
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn("Не вдалося зберегти прогрес у localStorage:", e);
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.screen && parsed.stageQuestions) {
+      state = parsed;
+      return true;
+    }
+  } catch (e) {
+    console.warn("Помилка читання localStorage:", e);
+  }
+  return false;
+}
+
+function clearState() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => {
+    el.classList.remove("show");
+  }, 3200);
+}
+
+// ==================== ЗАХИСТ ВІД КОПІЮВАННЯ ТА КОНТРОЛЬ ВКЛАДКИ ====================
+function isTestInProgress() {
+  return state.screen === "quiz";
+}
+
+document.addEventListener("contextmenu", e => {
+  if (isTestInProgress()) {
+    e.preventDefault();
+    showToast("Контекстне меню заблоковано під час тестування.");
+  }
+});
+
+document.addEventListener("copy", e => {
+  if (isTestInProgress()) {
+    e.preventDefault();
+    showToast("Копіювання тексту запитань заборонено.");
+  }
+});
+
+document.addEventListener("cut", e => {
+  if (isTestInProgress()) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (isTestInProgress()) {
+    if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p", "a"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      showToast("Гарячі клавіші копіювання/збереження заблоковано під час тесту.");
+    }
+  }
+});
+
+function registerTabExit() {
+  if (!isTestInProgress()) return;
+  const now = Date.now();
+  if (now - lastVisibilityTrigger < 1200) return;
+  lastVisibilityTrigger = now;
+  state.tabSwitches += 1;
+  saveState();
+  showToast(`Увага! Зафіксовано вихід із вкладки тесту (всього: ${state.tabSwitches}).`);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && isTestInProgress()) {
+    registerTabExit();
+  }
+});
+
+window.addEventListener("blur", () => {
+  if (isTestInProgress()) {
+    registerTabExit();
+  }
+});
+
+// ==================== ТАЙМЕР ====================
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startTimer() {
+  stopTimer();
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    if (!isTestInProgress()) {
+      stopTimer();
+      return;
+    }
+    state.remainingSeconds -= 1;
+    if (state.remainingSeconds <= 0) {
+      state.remainingSeconds = 0;
+      updateTimerUI();
+      stopTimer();
+      finishQuiz("timeout");
+      return;
+    }
+    updateTimerUI();
+    if (state.remainingSeconds % 5 === 0) {
+      saveState();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function updateTimerUI() {
+  const el = document.getElementById("timer-display");
+  el.textContent = `⏱ ${formatTime(state.remainingSeconds)}`;
+  if (state.remainingSeconds <= 300) {
+    el.classList.add("warning");
+  } else {
+    el.classList.remove("warning");
+  }
+}
+
+// ==================== СТЕПЕР ТА НАВІГАЦІЯ ====================
+function updateStepperUI(prefix = "") {
+  STAGE_ORDER.forEach((key, idx) => {
+    const el = document.getElementById(`${prefix}step-${key}`);
+    if (!el) return;
+    el.classList.remove("active", "done");
+    const baseText = `${idx + 1}. ${STAGE_META[key].name}`;
+    if (idx < state.currentStageIdx) {
+      el.classList.add("done");
+      el.textContent = `✓ ${baseText}`;
+    } else if (idx === state.currentStageIdx) {
+      el.classList.add("active");
+      el.textContent = baseText;
+    } else {
+      el.textContent = `🔒 ${baseText}`;
+    }
+  });
+}
+
+function switchScreen(screenName) {
+  state.screen = screenName;
+  document.getElementById("start-screen").classList.toggle("hidden", screenName !== "start");
+  document.getElementById("quiz-screen").classList.toggle("hidden", screenName !== "quiz");
+  document.getElementById("result-screen").classList.toggle("hidden", screenName !== "result");
+  saveState();
+}
+
+document.getElementById("start-btn").addEventListener("click", () => {
+  const nameVal = document.getElementById("student-name").value.trim();
+  const groupVal = document.getElementById("student-group").value.trim();
+
+  if (!nameVal || nameVal.length < 3) {
+    showToast("Будь ласка, введіть прізвище та ім'я.");
+    document.getElementById("student-name").focus();
+    return;
+  }
+  if (!groupVal) {
+    showToast("Будь ласка, введіть назву навчальної групи.");
+    document.getElementById("student-group").focus();
+    return;
+  }
+
+  state.studentName = nameVal;
+  state.studentGroup = groupVal;
+  state.currentStageIdx = 0;
+  state.stageQuestions = {
+    basic: prepareQuestionsForLevel("basic"),
+    medium: prepareQuestionsForLevel("medium"),
+    advanced: prepareQuestionsForLevel("advanced")
+  };
+  state.currentIndex = 0;
+  state.answers = {};
+  state.remainingSeconds = 60 * 60;
+  state.tabSwitches = 0;
+  state.finishedAt = null;
+  state.finishReason = "completed";
+
+  switchScreen("quiz");
+  renderCurrentQuestion();
+  startTimer();
+});
+
+function getQuestionTypeLabel(type) {
+  switch (type) {
+    case "single": return "Завдання з однією правильною відповіддю (1 бал)";
+    case "multiple": return "Завдання з кількома правильними відповідями (2 бали)";
+    case "match": return "Завдання на встановлення відповідності (3 бали)";
+    case "cloze": return "Завдання із заповненням пропусків у тексті (2 бали)";
+    case "text": return "Завдання на введення правильної відповіді (2 бали)";
+    default: return "Завдання";
+  }
+}
+
+function getCurrentStageKey() {
+  return STAGE_ORDER[state.currentStageIdx];
+}
+
+function renderCurrentQuestion() {
+  updateStepperUI("");
+  const stageKey = getCurrentStageKey();
+  const stageMeta = STAGE_META[stageKey];
+  const questions = state.stageQuestions[stageKey];
+  const totalInStage = questions.length;
+  const idx = state.currentIndex;
+  const q = questions[idx];
+
+  const overallCurrent = state.currentStageIdx * 15 + idx + 1;
+  const overallTotal = 45;
+
+  document.getElementById("progress-text").textContent = `Етап ${stageMeta.num} (${stageMeta.name}) • Запитання ${idx + 1} / ${totalInStage}`;
+  document.getElementById("overall-progress-badge").textContent = `Загалом: ${overallCurrent} / ${overallTotal}`;
+  document.getElementById("progress-bar-fill").style.width = `${(overallCurrent / overallTotal) * 100}%`;
+  document.getElementById("question-type-tag").textContent = getQuestionTypeLabel(q.type);
+
+  const container = document.getElementById("question-container");
+  container.innerHTML = "";
+
+  const qTitle = document.createElement("div");
+  qTitle.className = "question-text";
+  qTitle.textContent = `${idx + 1}. ${q.question}`;
+  container.appendChild(qTitle);
+
+  const savedAns = state.answers[q.id];
+
+  if (q.type === "single") {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    q.options.forEach((optText, optIdx) => {
+      const item = document.createElement("div");
+      item.className = "option-item" + (savedAns === optIdx ? " selected" : "");
+      item.innerHTML = `<div class="option-marker"></div><div>${optText}</div>`;
+      item.addEventListener("click", () => {
+        state.answers[q.id] = optIdx;
+        saveState();
+        renderCurrentQuestion();
+      });
+      list.appendChild(item);
+    });
+    container.appendChild(list);
+  }
+  else if (q.type === "multiple") {
+    const selectedArr = Array.isArray(savedAns) ? savedAns : [];
+    const list = document.createElement("div");
+    list.className = "options-list";
+    q.options.forEach((optText, optIdx) => {
+      const isSelected = selectedArr.includes(optIdx);
+      const item = document.createElement("div");
+      item.className = "option-item multiple" + (isSelected ? " selected" : "");
+      item.innerHTML = `<div class="option-marker"></div><div>${optText}</div>`;
+      item.addEventListener("click", () => {
+        const current = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+        const pos = current.indexOf(optIdx);
+        if (pos === -1) current.push(optIdx);
+        else current.splice(pos, 1);
+        state.answers[q.id] = current;
+        saveState();
+        renderCurrentQuestion();
+      });
+      list.appendChild(item);
+    });
+    container.appendChild(list);
+  }
+  else if (q.type === "match") {
+    const currentMap = (savedAns && typeof savedAns === "object") ? savedAns : {};
+    const grid = document.createElement("div");
+    grid.className = "match-grid";
+
+    q.leftItems.forEach((leftText, rowIdx) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+
+      const leftDiv = document.createElement("div");
+      leftDiv.className = "match-left";
+      leftDiv.textContent = `${rowIdx + 1}) ${leftText}`;
+
+      const select = document.createElement("select");
+      select.className = "match-select";
+
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "— Оберіть відповідність —";
+      select.appendChild(defaultOpt);
+
+      q.rightItems.forEach(rightText => {
+        const opt = document.createElement("option");
+        opt.value = rightText;
+        opt.textContent = rightText;
+        if (currentMap[leftText] === rightText) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener("change", () => {
+        const updated = { ...(state.answers[q.id] || {}) };
+        updated[leftText] = select.value;
+        state.answers[q.id] = updated;
+        saveState();
+      });
+
+      row.appendChild(leftDiv);
+      row.appendChild(select);
+      grid.appendChild(row);
+    });
+    container.appendChild(grid);
+  }
+  else if (q.type === "cloze") {
+    const currentArr = Array.isArray(savedAns) ? savedAns : new Array(q.blanks.length).fill("");
+    const box = document.createElement("div");
+    box.className = "cloze-box";
+
+    const parts = q.template.split(/(\{\d+\})/g);
+    parts.forEach(part => {
+      const m = part.match(/^\{(\d+)\}$/);
+      if (m) {
+        const bIdx = parseInt(m[1], 10);
+        const blankDef = q.blanks[bIdx];
+        const select = document.createElement("select");
+        select.className = "cloze-select";
+
+        const emptyOpt = document.createElement("option");
+        emptyOpt.value = "";
+        emptyOpt.textContent = `[пропуск ${bIdx + 1}]`;
+        select.appendChild(emptyOpt);
+
+        blankDef.options.forEach(optVal => {
+          const opt = document.createElement("option");
+          opt.value = optVal;
+          opt.textContent = optVal;
+          if (currentArr[bIdx] === optVal) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        select.addEventListener("change", () => {
+          const updated = Array.isArray(state.answers[q.id])
+            ? [...state.answers[q.id]]
+            : new Array(q.blanks.length).fill("");
+          updated[bIdx] = select.value;
+          state.answers[q.id] = updated;
+          saveState();
+        });
+
+        box.appendChild(select);
+      } else {
+        box.appendChild(document.createTextNode(part));
+      }
+    });
+    container.appendChild(box);
+  }
+  else if (q.type === "text") {
+    const wrap = document.createElement("div");
+    wrap.className = "text-answer-wrap";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "input-field";
+    input.placeholder = "Введіть відповідь сюди...";
+    input.autocomplete = "off";
+    input.value = typeof savedAns === "string" ? savedAns : "";
+
+    input.addEventListener("input", () => {
+      state.answers[q.id] = input.value;
+      saveState();
+    });
+
+    const hint = document.createElement("div");
+    hint.className = "text-answer-hint";
+    hint.textContent = `Підказка: ${q.hint}`;
+
+    wrap.appendChild(input);
+    wrap.appendChild(hint);
+    container.appendChild(wrap);
+  }
+
+  // Кнопки навігації
+  const prevBtn = document.getElementById("prev-btn");
+  const nextBtn = document.getElementById("next-btn");
+
+  prevBtn.style.visibility = idx === 0 ? "hidden" : "visible";
+  if (idx === totalInStage - 1) {
+    if (state.currentStageIdx < STAGE_ORDER.length - 1) {
+      const nextStageMeta = STAGE_META[STAGE_ORDER[state.currentStageIdx + 1]];
+      nextBtn.textContent = `Завершити етап → ${nextStageMeta.name}`;
+    } else {
+      nextBtn.textContent = "Завершити тест повністю ✓";
+    }
+  } else {
+    nextBtn.textContent = "Далі →";
+  }
+}
+
+document.getElementById("prev-btn").addEventListener("click", () => {
+  if (state.currentIndex > 0) {
+    state.currentIndex -= 1;
+    saveState();
+    renderCurrentQuestion();
+  }
+});
+
+document.getElementById("next-btn").addEventListener("click", () => {
+  const stageKey = getCurrentStageKey();
+  const questions = state.stageQuestions[stageKey];
+
+  if (state.currentIndex < questions.length - 1) {
+    state.currentIndex += 1;
+    saveState();
+    renderCurrentQuestion();
+  } else {
+    const unanswered = questions.filter(q => !isQuestionAnswered(q, state.answers[q.id])).length;
+    if (unanswered > 0) {
+      const ok = confirm(`На поточному етапі залишилося запитань без повної відповіді: ${unanswered}. Після переходу повернутися до цього рівня буде неможливо. Продовжити?`);
+      if (!ok) return;
+    }
+
+    if (state.currentStageIdx < STAGE_ORDER.length - 1) {
+      // Безперервний послідовний перехід одразу до наступного рівня без проміжних екранів і показників
+      state.currentStageIdx += 1;
+      state.currentIndex = 0;
+      saveState();
+      renderCurrentQuestion();
+    } else {
+      // Завершено всі 3 рівні — відкриваємо підсумковий звіт (досягнення, бали, помилки)
+      finishQuiz("completed");
+    }
+  }
+});
+
+function isQuestionAnswered(q, ans) {
+  if (ans === undefined || ans === null) return false;
+  if (q.type === "single") return typeof ans === "number";
+  if (q.type === "multiple") return Array.isArray(ans) && ans.length > 0;
+  if (q.type === "match") {
+    if (typeof ans !== "object") return false;
+    return q.leftItems.every(l => ans[l] && ans[l].trim() !== "");
+  }
+  if (q.type === "cloze") {
+    if (!Array.isArray(ans)) return false;
+    return q.blanks.every((_, i) => ans[i] && ans[i].trim() !== "");
+  }
+  if (q.type === "text") return typeof ans === "string" && ans.trim() !== "";
+  return false;
+}
+
+// ==================== ОЦІНЮВАННЯ ТА ФІНАЛЬНИЙ ЗВІТ ====================
+function normalizeStr(str) {
+  return String(str || "")
+    .toLowerCase()
+    .trim()
+    .replace(/['’ʼ`"]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function evaluateQuestion(q, ans) {
+  if (q.type === "single") {
+    const isOk = ans === q.correct;
+    return {
+      earned: isOk ? q.points : 0,
+      max: q.points,
+      status: isOk ? "correct" : "incorrect",
+      userDisplay: typeof ans === "number" ? q.options[ans] : "Не надано",
+      correctDisplay: q.options[q.correct]
+    };
+  }
+
+  if (q.type === "multiple") {
+    const userArr = Array.isArray(ans) ? ans : [];
+    const correctSet = new Set(q.correct);
+    let rightSelected = 0;
+    let wrongSelected = 0;
+    userArr.forEach(idx => {
+      if (correctSet.has(idx)) rightSelected++;
+      else wrongSelected++;
+    });
+
+    let earned = 0;
+    if (wrongSelected === 0 && rightSelected === q.correct.length) {
+      earned = q.points;
+    } else if (wrongSelected === 0 && rightSelected > 0) {
+      earned = 1;
+    } else if (rightSelected > wrongSelected) {
+      earned = 0.5;
+    }
+
+    const status = earned === q.points ? "correct" : (earned > 0 ? "partial" : "incorrect");
+    return {
+      earned,
+      max: q.points,
+      status,
+      userDisplay: userArr.length ? userArr.map(i => q.options[i]).join("; ") : "Не надано",
+      correctDisplay: q.correct.map(i => q.options[i]).join("; ")
+    };
+  }
+
+  if (q.type === "match") {
+    const userMap = (ans && typeof ans === "object") ? ans : {};
+    let matchedCount = 0;
+    const userPairs = [];
+    const correctPairs = [];
+
+    q.leftItems.forEach(left => {
+      const uRight = userMap[left] || "не обрано";
+      const cRight = q.correctMap[left];
+      if (uRight === cRight) matchedCount++;
+      userPairs.push(`${left} → ${uRight}`);
+      correctPairs.push(`${left} → ${cRight}`);
+    });
+
+    const earned = matchedCount;
+    const status = earned === q.points ? "correct" : (earned > 0 ? "partial" : "incorrect");
+    return {
+      earned,
+      max: q.points,
+      status,
+      userDisplay: userPairs.join(" | "),
+      correctDisplay: correctPairs.join(" | ")
+    };
+  }
+
+  if (q.type === "cloze") {
+    const userArr = Array.isArray(ans) ? ans : [];
+    let okBlanks = 0;
+    q.blanks.forEach((b, i) => {
+      if (userArr[i] === b.correct) okBlanks++;
+    });
+
+    const earned = Number(((okBlanks / q.blanks.length) * q.points).toFixed(2));
+    const status = okBlanks === q.blanks.length ? "correct" : (okBlanks > 0 ? "partial" : "incorrect");
+    return {
+      earned,
+      max: q.points,
+      status,
+      userDisplay: userArr.some(Boolean) ? userArr.map(v => v || "___").join(", ") : "Не надано",
+      correctDisplay: q.blanks.map(b => b.correct).join(", ")
+    };
+  }
+
+  if (q.type === "text") {
+    const normUser = normalizeStr(ans);
+    const isOk = normUser !== "" && q.acceptable.some(acc => normalizeStr(acc) === normUser);
+    return {
+      earned: isOk ? q.points : 0,
+      max: q.points,
+      status: isOk ? "correct" : "incorrect",
+      userDisplay: (ans && ans.trim()) ? ans.trim() : "Не надано",
+      correctDisplay: q.displayCorrect
+    };
+  }
+
+  return { earned: 0, max: q.points, status: "incorrect", userDisplay: "—", correctDisplay: "—" };
+}
+
+function computeStageStats(stageKey) {
+  const questions = state.stageQuestions[stageKey] || [];
+  const meta = STAGE_META[stageKey];
+  let earned = 0;
+  let max = 0;
+  const items = [];
+
+  questions.forEach(q => {
+    const res = evaluateQuestion(q, state.answers[q.id]);
+    earned += res.earned;
+    max += res.max;
+    items.push({ q, res });
+  });
+
+  const percent = max > 0 ? Math.round((earned / max) * 100) : 0;
+  const scaledNum = max > 0 ? (earned / max) * meta.max25 : 0;
+  const scaled25 = scaledNum.toFixed(1).replace(/\.0$/, "");
+
+  return {
+    earned: Number(earned.toFixed(2)),
+    max,
+    percent,
+    scaledNum,
+    scaled25,
+    items
+  };
+}
+
+function finishQuiz(reason) {
+  stopTimer();
+  state.finishReason = reason;
+  if (!state.finishedAt) {
+    const now = new Date();
+    state.finishedAt = now.toLocaleString("uk-UA", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  }
+  switchScreen("result");
+  renderReport();
+  sendResultsToGoogleSheets(false);
+}
+
+function renderReport() {
+  document.getElementById("res-name").textContent = state.studentName;
+  document.getElementById("res-group").textContent = state.studentGroup;
+  document.getElementById("res-date").textContent = state.finishedAt;
+
+  const badge = document.getElementById("res-status-badge");
+  const allThreeStagesReached = state.currentStageIdx === 2 && state.finishReason === "completed";
+
+  if (allThreeStagesReached) {
+    badge.textContent = "✓ Тест пройдено повністю (3 з 3 етапів)";
+    badge.style.background = "#dcfce7";
+    badge.style.color = "#15803d";
+  } else if (state.finishReason === "timeout") {
+    badge.textContent = `Час вичерпано (пройдено етапів: ${state.currentStageIdx + 1} з 3)`;
+    badge.style.background = "#fee2e2";
+    badge.style.color = "#b91c1c";
+  } else {
+    badge.textContent = "Роботу завершено";
+    badge.style.background = "#dcfce7";
+    badge.style.color = "#15803d";
+  }
+
+  let totalRawEarned = 0;
+  let totalRawMax = 0;
+  let totalScaled25 = 0;
+
+  const reviewList = document.getElementById("review-list");
+  reviewList.innerHTML = "";
+
+  STAGE_ORDER.forEach(stageKey => {
+    const meta = STAGE_META[stageKey];
+    const st = computeStageStats(stageKey);
+
+    totalRawEarned += st.earned;
+    totalRawMax += st.max;
+    totalScaled25 += st.scaledNum;
+
+    document.getElementById(`res-lvl-${stageKey}`).textContent = `${st.scaled25} / ${meta.max25} балів (${st.percent}%)`;
+    document.getElementById(`res-lvl-${stageKey}-raw`).textContent = `Первинні: ${st.earned} / ${st.max}`;
+
+    const stageHeader = document.createElement("div");
+    stageHeader.className = "review-stage-heading";
+    stageHeader.textContent = `Етап ${meta.num}: ${meta.name} — ${st.scaled25} / ${meta.max25} балів (${st.percent}%)`;
+    reviewList.appendChild(stageHeader);
+
+    st.items.forEach(({ q, res }, idx) => {
+      const item = document.createElement("div");
+      item.className = `review-item ${res.status}`;
+
+      const statusText = res.status === "correct"
+        ? `✓ Зараховано (${res.earned}/${res.max} б.)`
+        : (res.status === "partial"
+          ? `◐ Частково (${res.earned}/${res.max} б.)`
+          : `✕ Помилка (0/${res.max} б.)`);
+
+      item.innerHTML = `
+        <div class="review-q-header">
+          <span>Завдання №${idx + 1}</span>
+          <span>${statusText}</span>
+        </div>
+        <div class="review-q-text">${escapeHtml(q.question)}</div>
+        <div class="review-ans">Ваша відповідь: <span class="user-val">${escapeHtml(res.userDisplay)}</span></div>
+        ${res.status !== "correct" ? `<div class="review-ans">Правильна відповідь: <span class="right-val">${escapeHtml(res.correctDisplay)}</span></div>` : ""}
+        <div class="review-ans" style="color: #475569; margin-top: 4px;"><em>Пояснення: ${escapeHtml(q.explanation)}</em></div>
+      `;
+      reviewList.appendChild(item);
+    });
+  });
+
+  const overallPercent = totalRawMax > 0 ? Math.round((totalRawEarned / totalRawMax) * 100) : 0;
+  const finalScore25Str = totalScaled25.toFixed(1).replace(/\.0$/, "");
+
+  document.getElementById("res-score-25").textContent = `${finalScore25Str} / 25`;
+  document.getElementById("res-percent").textContent = `${overallPercent}%`;
+  document.getElementById("res-raw").textContent = `${Number(totalRawEarned.toFixed(2))} / ${totalRawMax}`;
+  document.getElementById("res-tab-switches").textContent = state.tabSwitches;
+
+  const tabCard = document.getElementById("tab-switch-card");
+  if (state.tabSwitches > 0) {
+    tabCard.classList.add("warn");
+  } else {
+    tabCard.classList.remove("warn");
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+document.getElementById("print-btn").addEventListener("click", () => {
+  window.print();
+});
+
+document.getElementById("restart-btn").addEventListener("click", () => {
+  if (confirm("Почати нову спробу? Поточні результати буде очищено.")) {
+    clearState();
+    location.reload();
+  }
+});
+
+// ==================== ВІДНОВЛЕННЯ СЕСІЇ ПРИ ЗАВАНТАЖЕННІ ====================
+window.addEventListener("DOMContentLoaded", () => {
+  const restored = loadState();
+  if (restored && state.screen === "quiz" && state.stageQuestions.basic && state.stageQuestions.basic.length > 0) {
+    switchScreen("quiz");
+    renderCurrentQuestion();
+    startTimer();
+    showToast("Попередній прогрес тесту успішно відновлено.");
+  } else if (restored && state.screen === "transition" && state.stageQuestions.basic && state.stageQuestions.basic.length > 0) {
+    switchScreen("quiz");
+    renderCurrentQuestion();
+    startTimer();
+  } else if (restored && state.screen === "result" && state.stageQuestions.basic && state.stageQuestions.basic.length > 0) {
+    switchScreen("result");
+    renderReport();
+    if (state.sheetsSent) {
+      setSyncStatusUI("success", "✓ Результати вже передано до Google Таблиці.");
+    } else {
+      sendResultsToGoogleSheets(false);
+    }
+  } else {
+    switchScreen("start");
+  }
+});
+
+// ==================== З'ЄДНАННЯ З GOOGLE ТАБЛИЦЕЮ (APPS SCRIPT) ====================
+const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxICNkQRku9b_H8pSLdO4ZvI6yPyfE0Ut12EgOaFFHcGo7npr81OPStpO3osNrV4zfr/exec";
+
+function buildResultsPayload() {
+  const basicStats = computeStageStats("basic");
+  const mediumStats = computeStageStats("medium");
+  const advancedStats = computeStageStats("advanced");
+
+  const totalRawEarned = Number((basicStats.earned + mediumStats.earned + advancedStats.earned).toFixed(2));
+  const totalRawMax = basicStats.max + mediumStats.max + advancedStats.max;
+  const totalScaled25 = Number((basicStats.scaledNum + mediumStats.scaledNum + advancedStats.scaledNum).toFixed(1));
+  const overallPercent = totalRawMax > 0 ? Math.round((totalRawEarned / totalRawMax) * 100) : 0;
+  const spentSeconds = Math.max(0, 60 * 60 - (state.remainingSeconds || 0));
+
+  const detailedAnswers = [];
+  STAGE_ORDER.forEach(stageKey => {
+    const meta = STAGE_META[stageKey];
+    const st = computeStageStats(stageKey);
+    st.items.forEach(({ q, res }, idx) => {
+      detailedAnswers.push({
+        stage: meta.name,
+        stageNumber: meta.num,
+        questionNumber: idx + 1,
+        questionId: q.id,
+        type: q.type,
+        question: q.question,
+        userAnswer: res.userDisplay,
+        correctAnswer: res.correctDisplay,
+        earnedPoints: res.earned,
+        maxPoints: res.max,
+        status: res.status
+      });
+    });
+  });
+
+  return {
+    testTitle: "Модульна контрольна робота №1 — Суспільствознавство",
+    college: "Харківський машинобудівний фаховий коледж",
+    studentName: state.studentName,
+    studentGroup: state.studentGroup,
+    finishedAt: state.finishedAt,
+    finishReason: state.finishReason,
+    completedAllStages: state.currentStageIdx === 2 && state.finishReason === "completed",
+    score25: totalScaled25,
+    maxScore25: 25,
+    percent: overallPercent,
+    rawEarned: totalRawEarned,
+    rawMax: totalRawMax,
+    basicScore25: Number(basicStats.scaledNum.toFixed(1)),
+    basicPercent: basicStats.percent,
+    mediumScore25: Number(mediumStats.scaledNum.toFixed(1)),
+    mediumPercent: mediumStats.percent,
+    advancedScore25: Number(advancedStats.scaledNum.toFixed(1)),
+    advancedPercent: advancedStats.percent,
+    tabSwitches: state.tabSwitches || 0,
+    spentSeconds,
+    spentFormatted: formatTime(spentSeconds),
+    remainingSeconds: state.remainingSeconds || 0,
+    answersSummary: detailedAnswers
+  };
+}
+
+function setSyncStatusUI(mode, text) {
+  const box = document.getElementById("sheets-sync-box");
+  const statusEl = document.getElementById("sheets-sync-status");
+  const retryBtn = document.getElementById("retry-sync-btn");
+  if (!box || !statusEl || !retryBtn) return;
+
+  statusEl.textContent = text;
+  if (mode === "success") {
+    box.style.borderColor = "#15803d";
+    box.style.background = "#f0fdf4";
+    statusEl.style.color = "#15803d";
+    retryBtn.classList.add("hidden");
+  } else if (mode === "error") {
+    box.style.borderColor = "#b91c1c";
+    box.style.background = "#fef2f2";
+    statusEl.style.color = "#b91c1c";
+    retryBtn.classList.remove("hidden");
+  } else {
+    box.style.borderColor = "#cbd5e1";
+    box.style.background = "#f8fafc";
+    statusEl.style.color = "#334155";
+    retryBtn.classList.add("hidden");
+  }
+}
+
+async function sendResultsToGoogleSheets(forceResend = false) {
+  if (!GOOGLE_SHEETS_WEBAPP_URL) return;
+  if (state.sheetsSent && !forceResend) {
+    setSyncStatusUI("success", "✓ Результати вже передано до Google Таблиці.");
+    return;
+  }
+
+  setSyncStatusUI("pending", "⏳ Відправка результатів до Google Таблиці...");
+  const payload = buildResultsPayload();
+
+  try {
+    await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    state.sheetsSent = true;
+    saveState();
+    setSyncStatusUI("success", "✓ Результати успішно відправлено до Google Таблиці.");
+  } catch (err) {
+    console.error("Помилка відправки в Google Sheets:", err);
+    setSyncStatusUI("error", "✕ Не вдалося відправити результати автоматично. Перевірте з'єднання та натисніть «Повторити відправку».");
+  }
+}
+
+document.getElementById("retry-sync-btn").addEventListener("click", () => {
+  sendResultsToGoogleSheets(true);
+});
+
+</script>
+</body>
+</html>
